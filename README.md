@@ -24,7 +24,7 @@ Design and reasoning: [ARCHITECTURE.md](ARCHITECTURE.md).
    Integration - Download - restart Home Assistant.
 2. **Settings - Devices and services - Add integration - Aurora Watch.** Nothing to fill in.
    Darkness comes from `sun.sun`.
-3. **apexcharts-card** from HACS (Frontend), for the dashboard.
+3. **mini-graph-card** from HACS (Frontend), for the dashboard's charts.
 4. **Dashboard:** create a dashboard with url `aurora-watch` (HA requires a hyphen), open the raw configuration editor,
    paste [dashboards/aurora.yaml](dashboards/aurora.yaml).
 5. **Notifications:** import the two blueprints, then create one automation from each:
