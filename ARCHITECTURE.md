@@ -21,7 +21,7 @@ So **Bz loads, GOES Hp triggers, and estimated Kp says whether the oval reaches 
  GOES-19/18 Hp         60 s --> |  quiet/watch/elevated/go  | ->  sensor.aurora_status
  est. Kp (1-min)       60 s --> |  + reasons + data age    |    binary_sensor.dark_enough
  alerts, scales       15 min -> |                           |   blueprints -> iPhone
- (v1.1) Glendale, FCC mag ----> |                           |   ApexCharts dashboard
+ (v1.1) Glendale, FCC mag ----> |                           |   mini-graph dashboard
 ```
 
 - **`engine/`** has no Home Assistant imports. It takes parsed series plus thresholds and
@@ -93,9 +93,11 @@ G-scale now and forecast, latest SWPC alert headline (the first 255 characters, 
   push with Bz, speed and minutes south, and has an optional critical toggle and an optional
   "clear" note. **Cloud cover check** against the existing weather entity: "go, but 90%
   cloud". Target: `notify.mobile_app_tonys_iphone`.
-- **Dashboard:** ApexCharts (install from HACS first). Status tile first, then Bz for 3 h
-  with the threshold line, GOES Hp with onsets marked, speed and density, then tiles and
-  the alert text. Phone first.
+- **Dashboard:** mini-graph-card (install from HACS first). Status tile first, then Bz for
+  3 h, its line red below -10, GOES Hp, speed and density, then tiles and the alert
+  text. Phone first. It was ApexCharts until apexcharts-card was archived on 2026-12-04.
+  mini-graph-card draws no reference line and no time axis, so the dashed -10 line became
+  the red, and soft bounds keep -10 and 0 inside the Bz chart.
 
 ## Tests
 

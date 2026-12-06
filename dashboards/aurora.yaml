@@ -1,5 +1,5 @@
 # Aurora Watch dashboard. Phone first: one column, status on top, Bz chart second.
-# Needs apexcharts-card (HACS, RomRider). Everything else is built in.
+# Needs mini-graph-card (HACS, kalkih). Everything else is built in.
 # Deploy as a storage-mode dashboard (Raw configuration editor), url path `aurora-watch` (HA requires a hyphen).
 title: Aurora
 views:
@@ -31,79 +31,71 @@ views:
           ({{ ((as_timestamp(arr) - as_timestamp(n)) / 60) | round(0) | int }} min)</ha-alert>
           {% endif %}
 
-      - type: custom:apexcharts-card
-        header:
-          show: true
-          title: Bz (nT), last 3 h - go needs <= -10 sustained
-          show_states: true
-          colorize_states: true
-        graph_span: 3h
-        now:
-          show: true
-        apex_config:
-          chart:
-            height: 260
-          annotations:
-            yaxis:
-              - y: -10
-                borderColor: "#e53935"
-                strokeDashArray: 4
-                label:
-                  text: "-10 threshold"
-                  borderColor: "#e53935"
-                  style:
-                    color: "#fff"
-                    background: "#e53935"
-              - y: 0
-                borderColor: "#9e9e9e"
-        series:
+      # Bz turns red below -10. mini-graph-card draws no reference line, so the
+      # soft bounds keep -10 and 0 inside the chart whatever Bz is doing.
+      - type: custom:mini-graph-card
+        name: Bz (nT), last 3 h - go needs <= -10 sustained
+        entities:
           - entity: sensor.aurora_watch_bz
             name: Bz
+            state_adaptive_color: true
+        hours_to_show: 3
+        points_per_hour: 60
+        hour24: true
+        height: 220
+        line_width: 3
+        smoothing: false
+        lower_bound: "~-12"
+        upper_bound: "~0"
+        color_thresholds_transition: hard
+        color_thresholds:
+          - value: -1000
+            color: "#e53935"
+          - value: -10
             color: "#7e57c2"
-            stroke_width: 2
-            extend_to: now
+        show:
+          fill: false
+          labels: true
 
-      - type: custom:apexcharts-card
-        header:
-          show: true
-          title: GOES Hp (nT), last 6 h - a sharp rise after a dip is onset
-          show_states: true
-          colorize_states: true
-        graph_span: 6h
-        apex_config:
-          chart:
-            height: 200
-        series:
+      - type: custom:mini-graph-card
+        name: GOES Hp (nT), last 6 h - a sharp rise after a dip is onset
+        entities:
           - entity: sensor.aurora_watch_goes_hp
             name: Hp
             color: "#26a69a"
-            stroke_width: 2
+        hours_to_show: 6
+        points_per_hour: 60
+        hour24: true
+        decimals: 1
+        height: 160
+        line_width: 3
+        show:
+          fill: false
+          labels: true
 
-      - type: custom:apexcharts-card
-        header:
-          show: true
-          title: Solar wind, last 6 h
-          show_states: true
-          colorize_states: true
-        graph_span: 6h
-        apex_config:
-          chart:
-            height: 200
-        yaxis:
-          - id: speed
-            min: 250
-          - id: density
-            opposite: true
-            min: 0
-        series:
+      - type: custom:mini-graph-card
+        name: Solar wind, last 6 h
+        entities:
           - entity: sensor.aurora_watch_solar_wind_speed
             name: Speed (km/s)
-            yaxis_id: speed
             color: "#ffa726"
+            show_state: true
           - entity: sensor.aurora_watch_solar_wind_density
             name: Density (p/cm3)
-            yaxis_id: density
             color: "#42a5f5"
+            show_state: true
+            y_axis: secondary
+        hours_to_show: 6
+        points_per_hour: 60
+        hour24: true
+        height: 160
+        line_width: 3
+        lower_bound: "~250"
+        lower_bound_secondary: 0
+        show:
+          fill: false
+          labels: true
+          labels_secondary: true
 
       - type: grid
         columns: 2
