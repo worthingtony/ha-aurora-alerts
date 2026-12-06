@@ -94,7 +94,7 @@ G-scale now and forecast, latest SWPC alert headline (the first 255 characters, 
   "clear" note. **Cloud cover check** against the existing weather entity: "go, but 90%
   cloud". Target: `notify.mobile_app_tonys_iphone`.
 - **Dashboard:** mini-graph-card (install from HACS first). Status tile first, then Bz for
-  3 h, its line red at -10 and below, GOES Hp, speed and density, then tiles and the alert
+  3 h, its line red below -10, GOES Hp, speed and density, then tiles and the alert
   text. Phone first. It was ApexCharts until apexcharts-card was archived on 2026-12-04.
   mini-graph-card draws no reference line and no time axis, so the dashed -10 line became
   the red, and soft bounds keep -10 and 0 inside the Bz chart.

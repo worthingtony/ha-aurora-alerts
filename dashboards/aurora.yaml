@@ -31,7 +31,7 @@ views:
           ({{ ((as_timestamp(arr) - as_timestamp(n)) / 60) | round(0) | int }} min)</ha-alert>
           {% endif %}
 
-      # Bz turns red at -10 and below. mini-graph-card draws no reference line, so the
+      # Bz turns red below -10. mini-graph-card draws no reference line, so the
       # soft bounds keep -10 and 0 inside the chart whatever Bz is doing.
       - type: custom:mini-graph-card
         name: Bz (nT), last 3 h - go needs <= -10 sustained
