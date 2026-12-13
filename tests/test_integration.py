@@ -188,4 +188,13 @@ async def test_dashboard_markdown_renders(hass, swpc, freezer):
     assert "UTC" in out[0] and "Sat 10 Oct" in out[0]
     assert "GET READY" in out[0]
     assert "t.me/GlendaleApp/" in out[1]
+    # HA's markdown drops style attributes, so the dots take their colour from <font color>
+    assert '<font color="#' in out[1] and "style=" not in out[1]
     assert "swpc.noaa.gov" in out[2]
+
+    # On a quiet day the status is a heading on a line of its own, not "## QUIET Nothing notable."
+    import re
+
+    hass.states.async_set("sensor.aurora_watch_status", "quiet", {"reasons": []})
+    quiet = Template(cards[0]["content"], hass).async_render(parse_result=False)
+    assert re.search(r"^## QUIET$", quiet, re.M) and re.search(r"^Nothing notable\.", quiet, re.M)

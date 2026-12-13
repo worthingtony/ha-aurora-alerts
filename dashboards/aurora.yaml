@@ -8,6 +8,8 @@ views:
     icon: mdi:aurora
     type: masonry
     cards:
+      # A folded block (>-) joins its lines with spaces. The blank lines around the
+      # heading keep it on a line of its own, where markdown reads it as a heading.
       - type: markdown
         content: >-
           {% set n = now() %}
@@ -22,7 +24,9 @@ views:
           {% if s in kind %}
           <ha-alert alert-type="{{ kind[s] }}" title="{{ s | upper }}">{{ why | join(' - ') }}</ha-alert>
           {% else %}
+
           ## {{ s | upper }}
+
           {{ why | join(' - ') if why else 'Nothing notable.' }}
           {% endif %}
           {% set arr = state_attr('binary_sensor.aurora_watch_loading_incoming', 'arrives') %}
@@ -134,28 +138,44 @@ views:
             color: "#42a5f5"
             stroke_width: 2
 
+      # name type entity shows the entity's own name ("G scale now") without the
+      # device's ("Aurora Watch") in front, which cut every name off in a half-width tile.
       - type: grid
         columns: 2
         square: false
         cards:
           - type: tile
             entity: sensor.aurora_watch_minutes_south
+            name:
+              type: entity
           - type: tile
             entity: sensor.aurora_watch_bt
+            name:
+              type: entity
           - type: tile
             entity: sensor.aurora_watch_kp_estimated
+            name:
+              type: entity
           - type: tile
             entity: sensor.aurora_watch_g_scale_tonight
+            name:
+              type: entity
           - type: tile
             entity: binary_sensor.aurora_watch_dark_enough
+            name:
+              type: entity
           - type: tile
             entity: weather.forecast_home
             name: Cloud cover
             state_content: cloud_coverage
           - type: tile
             entity: sensor.aurora_watch_data_age
+            name:
+              type: entity
           - type: tile
             entity: sensor.aurora_watch_g_scale_now
+            name:
+              type: entity
       - type: entities
         entities:
           - entity: select.aurora_watch_location
@@ -171,12 +191,14 @@ views:
 
       - type: markdown
         title: Glendale substorm alerts
+        # HA's markdown sanitizer drops style attributes, so the dots were all the text
+        # colour. It keeps <font color>, and the icon is drawn in its text colour.
         content: >-
           {% set recent = state_attr('sensor.aurora_watch_glendale', 'recent') or [] %}
           {% for g in recent %}
           {% set icon = ['mdi:flash', 'mdi:circle', 'mdi:circle', 'mdi:circle', 'mdi:alert', 'mdi:alert', 'mdi:alert'][g.level] %}
           {% set col = ['#90a4ae', '#fdd835', '#fb8c00', '#e53935', '#d81b60', '#8e24aa', '#6a1b9a'][g.level] %}
-          <ha-icon icon="{{ icon }}" style="color: {{ col }}; --mdc-icon-size: 16px"></ha-icon>
+          <font color="{{ col }}"><ha-icon icon="{{ icon }}"></ha-icon></font>
           **{{ as_timestamp(g.time) | timestamp_custom('%a %H:%M') }}**
           ({{ as_timestamp(g.time) | timestamp_custom('%H:%M', false) }} UTC) -
           [{{ g.text }}]({{ g.url }})
