@@ -1,5 +1,5 @@
 # Aurora Watch dashboard. Phone first: one column, status on top, Bz chart second.
-# Needs apexcharts-card (HACS, RomRider). Everything else is built in.
+# Needs apexcharts-card v2.4.0 or later (HACS, RomRider). Everything else is built in.
 # Deploy as a storage-mode dashboard (Raw configuration editor), url path `aurora-watch` (HA requires a hyphen).
 title: Aurora
 views:
@@ -38,11 +38,27 @@ views:
           show_states: true
           colorize_states: true
         graph_span: 3h
+        # 24 h, like the clock above. Every chart also sets the minute format: ApexCharts
+        # labels quarter-hour ticks with it, and the card's own has seconds.
+        hours_12: false
         now:
           show: true
+        # ApexCharts doesn't widen the axis for an annotation, so -10 was off the chart
+        # whenever Bz wasn't near it. The soft bounds keep -10 and 0 in view and still
+        # grow with the data; forceNiceScale rounds the ticks, -10 and 0 among them.
+        yaxis:
+          - min: "~-12"
+            max: "~0"
+            decimals: 0
+            apex_config:
+              forceNiceScale: true
         apex_config:
           chart:
             height: 260
+          xaxis:
+            labels:
+              datetimeFormatter:
+                minute: "HH:mm"
           annotations:
             yaxis:
               - y: -10
@@ -70,9 +86,14 @@ views:
           show_states: true
           colorize_states: true
         graph_span: 6h
+        hours_12: false
         apex_config:
           chart:
             height: 200
+          xaxis:
+            labels:
+              datetimeFormatter:
+                minute: "HH:mm"
         series:
           - entity: sensor.aurora_watch_goes_hp
             name: Hp
@@ -86,12 +107,18 @@ views:
           show_states: true
           colorize_states: true
         graph_span: 6h
+        hours_12: false
         apex_config:
           chart:
             height: 200
+          xaxis:
+            labels:
+              datetimeFormatter:
+                minute: "HH:mm"
         yaxis:
           - id: speed
             min: 250
+            decimals: 0
           - id: density
             opposite: true
             min: 0
@@ -100,10 +127,12 @@ views:
             name: Speed (km/s)
             yaxis_id: speed
             color: "#ffa726"
+            stroke_width: 2
           - entity: sensor.aurora_watch_solar_wind_density
             name: Density (p/cm3)
             yaxis_id: density
             color: "#42a5f5"
+            stroke_width: 2
 
       - type: grid
         columns: 2
