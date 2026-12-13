@@ -93,9 +93,11 @@ G-scale now and forecast, latest SWPC alert headline (the first 255 characters, 
   push with Bz, speed and minutes south, and has an optional critical toggle and an optional
   "clear" note. **Cloud cover check** against the existing weather entity: "go, but 90%
   cloud". Target: `notify.mobile_app_tonys_iphone`.
-- **Dashboard:** ApexCharts (install from HACS first). Status tile first, then Bz for 3 h
-  with the threshold line, GOES Hp with onsets marked, speed and density, then tiles and
-  the alert text. Phone first.
+- **Dashboard:** ApexCharts (apexcharts-card v2.4.0 or later, install from HACS first).
+  Status tile first, then Bz for 3 h with the -10 and 0 lines always in view, GOES Hp,
+  speed and density, then tiles and the alert text. Phone first. apexcharts-card was
+  archived in December 2026 over the ApexCharts.js licence and came back with v2.3.0 once
+  that licence exempted open-source projects; mini-graph-card was the fallback (PR #5).
 
 ## Tests
 
