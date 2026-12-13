@@ -127,10 +127,12 @@ views:
             name: Speed (km/s)
             yaxis_id: speed
             color: "#ffa726"
+            stroke_width: 2
           - entity: sensor.aurora_watch_solar_wind_density
             name: Density (p/cm3)
             yaxis_id: density
             color: "#42a5f5"
+            stroke_width: 2
 
       - type: grid
         columns: 2
